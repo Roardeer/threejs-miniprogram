@@ -1,4 +1,5 @@
 # threejs-miniprogram
+
 Three.js 小程序 WebGL 的适配版本。
 
 ## 使用
@@ -10,26 +11,27 @@ Three.js 小程序 WebGL 的适配版本。
    ```
    npm install --save threejs-miniprogram
    ```
+
 安装完成之后在微信开发者工具中点击构建 npm。
 
 2. 导入小程序适配版本的 Three.js
 
 ```javascript
-import {createScopedThreejs} from 'threejs-miniprogram'
+import { createScopedThreejs } from "threejs-miniprogram";
 
 Page({
   onReady() {
     wx.createSelectorQuery()
-      .select('#webgl')
+      .select("#webgl")
       .node()
       .exec((res) => {
-        const canvas = res[0].node
+        const canvas = res[0].node;
         // 创建一个与 canvas 绑定的 three.js
-        const THREE = createScopedThreejs(canvas)
+        const THREE = createScopedThreejs(canvas);
         // 传递并使用 THREE 变量
-      })
-  }
-})
+      });
+  },
+});
 ```
 
 ## 说明

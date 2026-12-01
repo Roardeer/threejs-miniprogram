@@ -1,0 +1,6 @@
+{
+  "printWidth": 100,
+  "singleQuote": false,
+  "semi": true,
+  "ignorePatterns": ["dist/**", "build/three.subset.js", "example/miniprogram_npm/**"]
+}

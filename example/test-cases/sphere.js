@@ -2,7 +2,8 @@ export function renderSphere(canvas, THREE) {
   var container, stats;
   var camera, scene, renderer;
   var pointLight;
-  var objects = [], materials = [];
+  var objects = [],
+    materials = [];
   init();
   animate();
   function init() {
@@ -11,26 +12,63 @@ export function renderSphere(canvas, THREE) {
     scene = new THREE.Scene();
     // Grid
     var helper = new THREE.GridHelper(1000, 40, 0x303030, 0x303030);
-    helper.position.y = - 75;
+    helper.position.y = -75;
     scene.add(helper);
     // Materials
     // var texture = new THREE.Texture(generateTexture());
     // texture.needsUpdate = true;
     // materials.push(new THREE.MeshLambertMaterial({ map: texture, transparent: true }));
     materials.push(new THREE.MeshLambertMaterial({ color: 0xdddddd }));
-    materials.push(new THREE.MeshPhongMaterial({ color: 0xdddddd, specular: 0x009900, shininess: 30, flatShading: true }));
+    materials.push(
+      new THREE.MeshPhongMaterial({
+        color: 0xdddddd,
+        specular: 0x009900,
+        shininess: 30,
+        flatShading: true,
+      }),
+    );
     materials.push(new THREE.MeshNormalMaterial());
-    materials.push(new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, blending: THREE.AdditiveBlending }));
+    materials.push(
+      new THREE.MeshBasicMaterial({
+        color: 0xffaa00,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+      }),
+    );
     materials.push(new THREE.MeshLambertMaterial({ color: 0xdddddd }));
     materials.push(new THREE.MeshBasicMaterial({ color: 0xffaa00, wireframe: true }));
     // materials.push(new THREE.MeshPhongMaterial({ color: 0xdddddd, specular: 0x009900, shininess: 30, map: texture, transparent: true }));
-    materials.push(new THREE.MeshBasicMaterial({ color: 0xffaa00, transparent: true, blending: THREE.AdditiveBlending }));
+    materials.push(
+      new THREE.MeshBasicMaterial({
+        color: 0xffaa00,
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+      }),
+    );
     materials.push(new THREE.MeshNormalMaterial({ flatShading: true }));
     materials.push(new THREE.MeshBasicMaterial({ color: 0xffaa00, wireframe: true }));
     materials.push(new THREE.MeshDepthMaterial());
     materials.push(new THREE.MeshLambertMaterial({ color: 0x666666, emissive: 0xff0000 }));
-    materials.push(new THREE.MeshPhongMaterial({ color: 0x000000, specular: 0x666666, emissive: 0xff0000, shininess: 10, opacity: 0.9, transparent: true }));
-    materials.push(new THREE.MeshPhongMaterial({ color: 0x000000, specular: 0x666666, emissive: 0xff0000, shininess: 10, opacity: 0.9, transparent: true }));
+    materials.push(
+      new THREE.MeshPhongMaterial({
+        color: 0x000000,
+        specular: 0x666666,
+        emissive: 0xff0000,
+        shininess: 10,
+        opacity: 0.9,
+        transparent: true,
+      }),
+    );
+    materials.push(
+      new THREE.MeshPhongMaterial({
+        color: 0x000000,
+        specular: 0x666666,
+        emissive: 0xff0000,
+        shininess: 10,
+        opacity: 0.9,
+        transparent: true,
+      }),
+    );
     // materials.push(new THREE.MeshBasicMaterial({ map: texture, transparent: true }));
     // Spheres geometry
     var geometry = new THREE.SphereBufferGeometry(70, 32, 16);
@@ -47,11 +85,16 @@ export function renderSphere(canvas, THREE) {
     scene.add(directionalLight);
     pointLight = new THREE.PointLight(0xffffff, 1);
     scene.add(pointLight);
-    pointLight.add(new THREE.Mesh(new THREE.SphereBufferGeometry(4, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })));
+    pointLight.add(
+      new THREE.Mesh(
+        new THREE.SphereBufferGeometry(4, 8, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      ),
+    );
     //
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(wx.getSystemInfoSync().pixelRatio);
-    renderer.setSize(canvas.width ,canvas.height);
+    renderer.setSize(canvas.width, canvas.height);
   }
   function addMesh(geometry, material) {
     var mesh = new THREE.Mesh(geometry, material);
@@ -71,9 +114,10 @@ export function renderSphere(canvas, THREE) {
   function generateTexture() {
     canvas.width = 256;
     canvas.height = 256;
-    var context = canvas.getContext('2d');
+    var context = canvas.getContext("2d");
     var image = context.getImageData(0, 0, 256, 256);
-    var x = 0, y = 0;
+    var x = 0,
+      y = 0;
     for (var i = 0, j = 0, l = image.data.length; i < l; i += 4, j++) {
       x = j % 256;
       y = x == 0 ? y + 1 : y;

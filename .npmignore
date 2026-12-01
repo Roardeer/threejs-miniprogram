@@ -1,4 +1,4 @@
 build
 example
 src
-.eslintrc.js
+.oxfmtrc.json

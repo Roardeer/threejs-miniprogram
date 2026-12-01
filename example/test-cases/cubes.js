@@ -1,8 +1,10 @@
 export function renderCubes(canvas, THREE) {
   var container, stats;
   var camera, scene, raycaster, renderer;
-  var mouse = new THREE.Vector2(), INTERSECTED;
-  var radius = 100, theta = 0;
+  var mouse = new THREE.Vector2(),
+    INTERSECTED;
+  var radius = 100,
+    theta = 0;
   init();
   animate();
   function init() {
@@ -14,7 +16,10 @@ export function renderCubes(canvas, THREE) {
     scene.add(light);
     var geometry = new THREE.BoxBufferGeometry(20, 20, 20);
     for (var i = 0; i < 2000; i++) {
-      var object = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color: Math.random() * 0xffffff }));
+      var object = new THREE.Mesh(
+        geometry,
+        new THREE.MeshLambertMaterial({ color: Math.random() * 0xffffff }),
+      );
       object.position.x = Math.random() * 800 - 400;
       object.position.y = Math.random() * 800 - 400;
       object.position.z = Math.random() * 800 - 400;
